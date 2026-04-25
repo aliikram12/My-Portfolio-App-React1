@@ -1,0 +1,194 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Download, GraduationCap, ArrowUpRight } from 'lucide-react';
+import { personalInfo, stats, skills, experience, education } from '../constants/aboutData';
+
+// --- Sub-Components ---
+
+const CircularSkill = ({ label, value, icon: Icon, color }) => {
+    const radius = 36;
+    const circumference = 2 * Math.PI * radius;
+    const offset = circumference - (value / 100) * circumference;
+
+    return (
+        <div className="group flex flex-col items-center justify-center p-2 md:p-4">
+            <div className="relative w-20 h-20 md:w-24 md:h-24 flex items-center justify-center">
+                <svg className="w-full h-full transform -rotate-90">
+                    <circle
+                        cx="50%" cy="50%" r={radius}
+                        fill="transparent"
+                        stroke="currentColor"
+                        strokeWidth="6"
+                        className="text-white/10"
+                    />
+                    <motion.circle
+                        cx="50%" cy="50%" r={radius}
+                        fill="transparent"
+                        stroke={color}
+                        strokeWidth="6"
+                        strokeDasharray={circumference}
+                        initial={{ strokeDashoffset: circumference }}
+                        whileInView={{ strokeDashoffset: offset }}
+                        transition={{ duration: 1.5, ease: "easeOut" }}
+                        viewport={{ once: true }}
+                        strokeLinecap="round"
+                    />
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <Icon
+                        size={24}
+                        style={{ color: color }}
+                        className="transition-transform duration-300 group-hover:scale-125 md:size-[28px]"
+                    />
+                </div>
+            </div>
+            <div className="mt-3 text-center">
+                <p className="font-['Oswald'] font-bold text-[10px] md:text-xs uppercase tracking-widest text-white">{label}</p>
+                <p className="font-mono text-[9px] md:text-[10px] text-gray-500 font-bold">{value}%</p>
+            </div>
+        </div>
+    );
+};
+
+const ResumeItem = ({ time, title, subtitle, description }) => (
+    <div className="group relative pl-6 md:pl-8 pb-10 last:pb-0 border-l border-white/10">
+        <div className="absolute -left-[1px] top-0 h-full w-[1px] bg-gradient-red-yellow scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-500" />
+        <div className="absolute -left-[5px] top-0 h-2.5 w-2.5 rounded-full bg-black border-2 border-gray-600 group-hover:border-accent transition-colors" />
+        <span className="text-[9px] md:text-[10px] font-bold tracking-[0.2em] text-gray-500 uppercase">{time}</span>
+        <h3 className="font-['Oswald'] font-bold text-base md:text-lg mt-1 uppercase text-white leading-tight">
+            {title} <br className="md:hidden" /> 
+            <span className="text-gray-500 font-['Oswald'] normal-case font-medium md:ml-1">— {subtitle}</span>
+        </h3>
+        <p className="text-gray-400 mt-2 text-xs md:text-[13px] font-sans leading-relaxed max-w-sm">{description}</p>
+    </div>
+);
+
+
+const About = () => {
+    return (
+        <section className="bg-black w-[98.9vw] text-white py-16 md:py-24 relative overflow-x-hidden font-['Poppins'] selection:bg-accent selection:text-white">
+
+            
+            {/* Background Decorative Text - Adjusted for Mobile */}
+            <div className="absolute top-10 md:top-20 text-center w-full overflow-hidden pointer-events-none opacity-[0.04]">
+                <h1 className="text-[6rem] sm:text-[10rem] md:text-[15rem] font-bold uppercase whitespace-nowrap leading-none">
+                    RESUME
+                </h1>
+            </div>
+
+            <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+                
+                {/* Header */}
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-8">
+                    <div className="space-y-4">
+                        <div className="flex items-center border w-fit px-4 py-1.5 md:py-2 text-white rounded-full bg-black gap-3 shadow-lg">
+                            <div className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute h-full w-full rounded-full bg-white opacity-40"></span>
+                                <div className="rounded-full h-2 w-2 bg-white"></div>
+                            </div>
+                            <span className="text-[9px] md:text-[10px] font-bold tracking-widest uppercase">A Bit About Me</span>
+                        </div>
+                        <h2 className="font-bold text-5xl md:text-7xl lg:text-8xl uppercase leading-[0.9] md:leading-[0.85] tracking-tighter">
+                            LET ME <br /> <span className="text-gradient-red-yellow">INTRODUCE</span>
+                        </h2>
+
+                    </div>
+                    
+                    <button className="group relative bg-gradient-red-yellow text-white px-8 md:px-10 py-4 md:py-5 rounded-full overflow-hidden transition-all hover:shadow-xl w-full md:w-auto h-14 md:h-16 min-w-[200px]">
+                        <div className="absolute inset-0 flex items-center justify-center transition-all duration-300 transform -translate-y-[150%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <Download size={24} />
+                        </div>
+                        <span className="font-bold tracking-widest uppercase text-xs md:text-sm transition-all duration-300 group-hover:translate-y-[150%] group-hover:opacity-0 block">
+                            Hire Me
+                        </span>
+                    </button>
+
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16">
+
+                    {/* Column 1: Bio & Stats */}
+                    <div className="lg:col-span-4 space-y-10 md:space-y-12">
+                        <div className="space-y-6">
+                            <h4 className="font-bold text-[10px] md:text-xs uppercase tracking-[0.3em] text-gray-400">Biography</h4>
+                            <div className="space-y-3 font-sans">
+                                {personalInfo.map((item, index) => (
+                                    <div key={index} className="flex justify-between items-center border-b border-white/10 pb-2 text-xs md:text-sm gap-4">
+                                        <span className="text-gray-500 shrink-0">{item.label}</span>
+                                        <span className={`font-bold uppercase text-right ${item.isGreen ? 'text-accent' : 'text-white'}`}>{item.value}</span>
+                                    </div>
+                                ))}
+
+                            </div>
+                        </div>
+
+                        {/* Stats Grid - 2x2 on all screens */}
+                        <div className="grid grid-cols-2 gap-px bg-white/10 rounded-3xl overflow-hidden border border-white/10 shadow-sm">
+                            {stats.map((stat, index) => (
+                                <div key={index} className="bg-black p-6 md:p-8 flex flex-col items-center text-center group hover:bg-white/5 transition-colors duration-500">
+                                    <h5 className="font-bold text-3xl md:text-4xl text-white">
+                                        {stat.number}<span className="text-accent text-lg md:text-xl">{stat.suffix}</span>
+                                    </h5>
+                                    <p className="text-[8px] md:text-[9px] leading-tight text-gray-500 uppercase mt-2 tracking-widest">{stat.text}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                    </div>
+
+                    {/* Column 2: Skills & Experience */}
+                    <div className="lg:col-span-8 space-y-16 md:space-y-20">
+                        {/* Circle Skills Grid */}
+                        <div className="space-y-8 md:space-y-12">
+                            <h4 className="font-bold text-[10px] md:text-xs uppercase tracking-[0.3em] text-gray-400 flex items-center gap-4">
+                                Tech Stack <div className="h-[1px] flex-grow bg-gray-400/20"></div>
+                            </h4>
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6">
+                                {skills.map((skill, index) => (
+                                    <CircularSkill key={index} {...skill} />
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Experience & Education Row */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div className="space-y-8">
+                                <h4 className="font-bold text-[10px] md:text-xs uppercase tracking-[0.3em] text-gray-400">Experience</h4>
+                                <div className="mt-4">
+                                    {experience.map((item, index) => (
+                                        <ResumeItem key={index} {...item} />
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Academic Background Card */}
+                            <div className="bg-[#1a1a1a] text-white rounded-[40px] md:rounded-t-[100px] md:rounded-b-3xl p-8 md:p-10 flex flex-col justify-end min-h-[350px] md:min-h-[400px] group relative overflow-hidden">
+                                <div className="absolute top-10 left-1/2 -translate-x-1/2 opacity-[0.03] transition-transform duration-700 group-hover:scale-110">
+                                    <GraduationCap size={150} className="md:size-[180px]" />
+                                </div>
+                                <div className="relative z-10">
+                                    <span className="text-accent text-[9px] md:text-[10px] font-bold tracking-widest uppercase">Academic Background</span>
+                                    {education.map((item, index) => (
+                                        <div key={index} className="mt-4">
+                                            <h3 className="font-bold text-xl md:text-2xl uppercase leading-tight tracking-tight text-white">{item.title}</h3>
+                                            <p className="font-sans text-gray-400 text-[11px] md:text-xs mt-3 font-light leading-relaxed">{item.description}</p>
+                                            <div className="mt-6 flex items-center gap-2 text-[9px] md:text-[10px] font-bold tracking-widest uppercase text-accent">
+                                                {item.time} <ArrowUpRight size={14} />
+                                            </div>
+                                        </div>
+                                    ))}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {/* Safe area for mobile navigation if needed */}
+            <div className="h-10 md:hidden" />
+        </section>
+    );
+};
+
+export default About;
